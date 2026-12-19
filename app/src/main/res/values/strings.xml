@@ -1,3 +1,230 @@
 <resources>
-    <string name="QR_CodeApplication">QR_CodeApplication</string>
+    <string name="app_name">SafeQR</string>
+
+    <!-- Main screen -->
+    <string name="main_badge">OFFLINE &amp; PRIVATE</string>
+    <string name="main_title">SafeQR</string>
+    <string name="main_subtitle">Scan and create crisp QR codes instantly — no ads, no tracking, works offline.</string>
+    <string name="card_scan_title">Scan QR &amp; Barcode</string>
+    <string name="card_scan_desc">Use your camera or pick an image from your gallery.</string>
+    <string name="action_open_scanner">Open Scanner</string>
+    <string name="card_generate_title">Create QR Code</string>
+    <string name="card_generate_desc">Turn text, links, emails, or phone numbers into high-res QR codes.</string>
+    <string name="action_create_qr">Create Code</string>
+    <string name="main_footer">100% on-device processing</string>
+
+    <!-- Generator screen -->
+    <string name="generator_title">Create QR Code</string>
+    <string name="mode_text">Text</string>
+    <string name="mode_url">URL</string>
+    <string name="mode_email">Email</string>
+    <string name="mode_phone">Phone</string>
+    <string name="hint_text">Enter text or message</string>
+    <string name="hint_url">Enter website URL (e.g. example.com)</string>
+    <string name="hint_email">Enter email address</string>
+    <string name="hint_phone">Enter phone number</string>
+    <string name="qr_placeholder_text">Your generated QR code will appear here</string>
+    <string name="action_generate">Generate QR Code</string>
+    <string name="action_save">Save</string>
+    <string name="action_share">Share</string>
+    <string name="action_view">View</string>
+    <string name="share_qr_title">Share QR Code</string>
+    <string name="qr_saved_success">QR code saved to Pictures/SafeQR</string>
+    <string name="error_empty_input">Please enter content to generate a QR code</string>
+    <string name="error_invalid_url">Please enter a valid website URL</string>
+    <string name="error_invalid_email">Please enter a valid email address</string>
+    <string name="error_invalid_phone">Please enter a valid phone number</string>
+    <string name="error_generate_qr">Unable to generate QR code for this input</string>
+    <string name="error_no_qr_generated">Generate a QR code first</string>
+    <string name="error_saving_qr">Could not save QR code to gallery</string>
+    <string name="error_sharing_qr">Could not prepare QR code for sharing</string>
+    <string name="error_no_gallery_app">No app found to open this image</string>
+    <string name="storage_permission_denied">Storage permission is needed to save images on this Android version</string>
+
+    <!-- Scanner screen -->
+    <string name="scanner_title">Scan Code</string>
+    <string name="scanner_hint">Align a QR code or barcode inside the frame</string>
+    <string name="action_import_gallery">Import Image</string>
+    <string name="camera_permission_title">Camera Access Needed</string>
+    <string name="camera_permission_rationale">Allow camera access to scan QR codes and barcodes live, or import an image from your gallery.</string>
+    <string name="camera_permission_permanently_denied">Camera permission is turned off. Enable it in Settings to scan live, or import an image from your gallery.</string>
+    <string name="action_grant_permission">Allow Camera</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="error_no_camera">No camera was detected on this device. You can still scan codes from gallery images.</string>
+    <string name="error_camera_start">Unable to start the camera</string>
+    <string name="no_qr_found_in_image">No QR code or barcode found in that image</string>
+    <string name="error_reading_image">Could not read the selected image</string>
+
+    <!-- Scan result bottom sheet -->
+    <string name="result_sheet_title">Code Detected</string>
+    <string name="result_type_url">Website Link</string>
+    <string name="result_type_email">Email Address</string>
+    <string name="result_type_phone">Phone Number</string>
+    <string name="result_type_sms">SMS Message</string>
+    <string name="result_type_wifi">Wi-Fi Network</string>
+    <string name="result_type_text">Plain Text</string>
+    <string name="action_open_link">Open Link</string>
+    <string name="action_send_email">Send Email</string>
+    <string name="action_call">Call Number</string>
+    <string name="action_send_sms">Send SMS</string>
+    <string name="action_copy_wifi_password">Copy Password</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_scan_again">Scan Again</string>
+    <string name="share_result_title">Share Scanned Content</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="error_unsafe_url">Blocked unsupported or unsafe link scheme</string>
+    <string name="error_open_content">No app available to handle this action</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_flash_on">Turn flashlight on</string>
+    <string name="cd_flash_off">Turn flashlight off</string>
+    <string name="cd_switch_camera">Switch camera</string>
+    <string name="cd_generated_qr">Generated QR code</string>
+    <string name="cd_app_logo">SafeQR icon</string>
+    <string name="cd_add_favorite">Add to favorites</string>
+    <string name="cd_remove_favorite">Remove from favorites</string>
+    <string name="cd_delete_item">Delete item</string>
+
+    <!-- History & MVVM -->
+    <string name="action_view_history">Scan &amp; Create History</string>
+    <string name="action_view_history_count">History (%1$d saved)</string>
+    <string name="history_title">History</string>
+    <string name="hint_search_history">Search codes or links</string>
+    <string name="filter_all">All</string>
+    <string name="filter_scanned">Scanned</string>
+    <string name="filter_created">Created</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="history_badge_scanned">SCANNED</string>
+    <string name="history_badge_created">CREATED</string>
+    <string name="history_meta_format">%1$s · %2$s · %3$s</string>
+    <string name="history_empty_title">No codes yet</string>
+    <string name="history_empty_desc">Codes you scan or create will appear here automatically — stored privately on your device.</string>
+    <string name="history_item_deleted">Removed from history</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="clear_history_title">Clear all history?</string>
+    <string name="clear_history_message">This permanently deletes all saved scanned and created codes from this device.</string>
+
+    <!-- Wi-Fi generator & color customization -->
+    <string name="mode_wifi">Wi-Fi</string>
+    <string name="hint_wifi_ssid">Network name (SSID)</string>
+    <string name="hint_wifi_password">Password</string>
+    <string name="error_empty_ssid">Please enter a Wi-Fi network name</string>
+    <string name="wifi_security_wpa">WPA/WPA2</string>
+    <string name="wifi_security_wep">WEP</string>
+    <string name="wifi_security_none">Open (No Password)</string>
+    <string name="label_qr_color">QR COLOR</string>
+    <string name="color_black">Black</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_burgundy">Burgundy</string>
+
+    <!-- Safety Inspector & UPI -->
+    <string name="result_type_upi">UPI Payment</string>
+    <string name="action_pay_upi">Open in UPI App</string>
+    <string name="action_open_anyway">Open Anyway</string>
+    <string name="risk_confirm_title">High-Risk Link Warning</string>
+    <string name="risk_confirm_message">This link triggered safety warnings:\n\n%1$s\n\nAre you sure you want to open it in your browser?</string>
+    <string name="safety_footer">On-device check · Not a guarantee against unknown sites</string>
+
+    <!-- vCard template & parsing -->
+    <string name="mode_upi">UPI</string>
+    <string name="mode_vcard">Contact</string>
+    <string name="result_type_vcard">Contact (vCard)</string>
+    <string name="action_save_contact">Save to Contacts</string>
+    <string name="hint_upi_id">UPI ID (e.g. name@okaxis)</string>
+    <string name="hint_upi_name">Payee name (optional)</string>
+    <string name="hint_upi_amount">Amount in INR (optional)</string>
+    <string name="hint_upi_note">Payment note (optional)</string>
+    <string name="error_invalid_upi">Enter a valid UPI ID (e.g. name@okaxis) and amount</string>
+    <string name="hint_vcard_name">Full name</string>
+    <string name="hint_vcard_phone">Phone number (optional)</string>
+    <string name="hint_vcard_email">Email address (optional)</string>
+    <string name="hint_vcard_company">Company / role (optional)</string>
+    <string name="hint_vcard_website">Website (optional)</string>
+    <string name="error_empty_vcard_name">Please enter a full name for the contact card</string>
+
+    <!-- Branded QR Designer Studio -->
+    <string name="label_designer_studio">DESIGNER STUDIO</string>
+    <string name="hint_card_label">Printable card label (e.g. Scan for Wi-Fi)</string>
+    <string name="action_add_logo">Add Center Logo</string>
+    <string name="action_remove_logo">Remove Logo</string>
+    <string name="action_export_svg">Export SVG</string>
+    <string name="color_light_amber">Amber</string>
+    <string name="contrast_warning_format">Low contrast (%1$.1f:1) — may fail to scan in dim light</string>
+    <string name="contrast_good_format">Contrast %1$.1f:1 — great scannability</string>
+    <string name="svg_exported_success">Vector SVG exported successfully</string>
+    <string name="error_exporting_file">Could not export file</string>
+    <string name="error_loading_logo">Could not load selected logo image</string>
+
+    <!-- Batch Scan Mode & Export/Backup -->
+    <string name="batch_mode_off">Batch</string>
+    <string name="batch_mode_on">Batch ON</string>
+    <string name="batch_pill_format">%1$d scanned · View &amp; Export</string>
+    <string name="batch_sheet_title">Batch Scan Session (%1$d)</string>
+    <string name="batch_added_toast">Added (#%1$d): %2$s</string>
+    <string name="batch_duplicate_toast">Already scanned in this batch</string>
+    <string name="batch_empty_message">Scan multiple QR codes or barcodes to build a list and export as CSV or JSON.</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_json">Export JSON</string>
+    <string name="action_restore_json">Restore Backup (JSON)</string>
+    <string name="action_clear_session">Clear Session</string>
+    <string name="export_csv_success">CSV exported successfully</string>
+    <string name="export_json_success">JSON backup exported successfully</string>
+    <string name="restore_backup_success">Restored %1$d items from backup</string>
+    <string name="restore_backup_empty">No valid backup entries found in this file</string>
+    <string name="error_no_items_to_export">No items available to export</string>
+    <string name="error_reading_backup">Could not read the selected backup file</string>
+
+    <!-- Settings & Quick Settings Tile -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">APPEARANCE</string>
+    <string name="settings_theme_title">App Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_section_scanner">SCANNER</string>
+    <string name="settings_vibrate_title">Vibrate on scan</string>
+    <string name="settings_auto_copy_title">Auto-copy scanned content</string>
+    <string name="settings_qr_only_title">QR codes only (faster scan)</string>
+    <string name="settings_front_camera_title">Default to front camera</string>
+    <string name="settings_section_privacy">DATA &amp; PRIVACY</string>
+    <string name="settings_privacy_summary">Offline Privacy Policy</string>
+    <string name="privacy_dialog_title">100% Offline &amp; Private</string>
+    <string name="privacy_dialog_message">SafeQR processes all camera scans, phishing checks, QR generation, and exports directly on your device.\n\nNo ads, no analytics SDKs, no cloud uploads, and no accounts required. Your history stays solely in your phone\'s private database until you clear or export it.</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="settings_qs_tile_tip">Tip: Pull down Android Quick Settings, tap Edit, and add \"Scan QR\" for instant scanning from any app.</string>
+    <string name="settings_version_format">SafeQR v%1$s</string>
+    <string name="qs_tile_label">Scan QR</string>
+
+    <!-- Custom QR Code Designer controls -->
+    <string name="label_color_theme">COLOR &amp; GRADIENT</string>
+    <string name="preset_classic">Classic</string>
+    <string name="preset_ocean">Ocean</string>
+    <string name="preset_sunset">Sunset</string>
+    <string name="preset_violet">Violet</string>
+    <string name="preset_forest">Forest</string>
+    <string name="preset_amber">Amber</string>
+    <string name="label_dot_style">PATTERN SHAPE</string>
+    <string name="dot_square">Square</string>
+    <string name="dot_rounded">Rounded</string>
+    <string name="dot_dots">Dots</string>
+    <string name="dot_diamond">Diamond</string>
+    <string name="label_eye_style">CORNER EYES</string>
+    <string name="eye_square">Square</string>
+    <string name="eye_rounded">Rounded</string>
+    <string name="eye_circle">Circle</string>
+    <string name="label_card_bg">CARD BACKGROUND</string>
+    <string name="bg_white">White</string>
+    <string name="bg_cream">Cream</string>
+    <string name="bg_ice">Ice Blue</string>
+    <string name="bg_mint">Mint</string>
+    <string name="label_frame_style">FRAME STYLE</string>
+    <string name="frame_minimal">Minimal</string>
+    <string name="frame_bordered">Bordered</string>
+    <string name="frame_banner">Banner</string>
 </resources>

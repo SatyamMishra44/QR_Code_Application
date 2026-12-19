@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SuvashApp"
+rootProject.name = "QRApp"
 include(":app")
  

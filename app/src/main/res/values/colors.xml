@@ -1,16 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand palette -->
+    <color name="brand_primary">#2563EB</color>
+    <color name="brand_primary_dark">#1D4ED8</color>
+    <color name="brand_primary_container">#DBEAFE</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_on_primary_container">#1E3A8A</color>
+
+    <color name="brand_secondary">#0D9488</color>
+    <color name="brand_secondary_container">#CCFBF1</color>
+    <color name="brand_on_secondary_container">#134E4A</color>
+
+    <!-- Surfaces & text (light) -->
+    <color name="app_background">#F8FAFC</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="app_surface_variant">#EEF2F6</color>
+    <color name="app_outline">#E2E8F0</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+
+    <!-- Scanner -->
+    <color name="scanner_accent">#38BDF8</color>
+    <color name="scanner_scrim">#990B1220</color>
+    <color name="scanner_control_bg">#990F172A</color>
+
+    <!-- Safety Inspector semantic colors (light) -->
+    <color name="safety_safe_bg">#DCFCE7</color>
+    <color name="safety_safe_fg">#166534</color>
+    <color name="safety_caution_bg">#FEF3C7</color>
+    <color name="safety_caution_fg">#92400E</color>
+    <color name="safety_risk_bg">#FEE2E2</color>
+    <color name="safety_risk_fg">#991B1B</color>
+
+    <!-- Launcher & utilities -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="light_blue">#ADD8E6</color>
-    <color name="soft_green">#98FB98</color>
-    <color name="light_grey">#D3D3D3</color>
-    <color name="cream">#FFFDD0</color>
-    <color name="light_coral">#F08080</color>
-    <color name="pink">#FFC0CB</color>
-    <color name="soft_red">#FF6961</color>
-    <color name="blue">#2196F3</color>
-    <color name="dark_blue">#0D47A1</color>
-    <color name="cyan">#00FFFF</color>
-
 </resources>

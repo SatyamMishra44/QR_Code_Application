@@ -1,15 +1,20 @@
 *.iml
-.gradle
+.gradle/
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
+/.vscode/
 .DS_Store
+Thumbs.db
 /build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
+# Compiled Android binaries
+*.apk
+*.aab
+
+# Release signing secrets (NEVER commit these)
+keystore.properties
+*.jks
+*.keystore
