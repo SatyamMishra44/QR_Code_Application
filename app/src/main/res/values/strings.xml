@@ -52,6 +52,9 @@
     <string name="action_open_settings">Open Settings</string>
     <string name="error_no_camera">No camera was detected on this device. You can still scan codes from gallery images.</string>
     <string name="error_camera_start">Unable to start the camera</string>
+    <string name="error_flash_unavailable">Flashlight is not available on this camera</string>
+    <string name="error_flash_front_camera">Switch to the back camera to use the flashlight</string>
+    <string name="error_flash_failed">Could not toggle flashlight: %1$s</string>
     <string name="no_qr_found_in_image">No QR code or barcode found in that image</string>
     <string name="error_reading_image">Could not read the selected image</string>
 

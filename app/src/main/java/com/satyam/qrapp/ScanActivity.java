@@ -36,6 +36,7 @@ import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.MeteringPoint;
 import androidx.camera.core.Preview;
+import androidx.camera.core.TorchState;
 import androidx.camera.core.ZoomState;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.app.ActivityCompat;
@@ -316,13 +317,17 @@ public class ScanActivity extends AppCompatActivity {
                 .build();
         imageAnalysis.setAnalyzer(cameraExecutor, this::analyzeImageProxy);
 
+        if (activeCamera != null) {
+            activeCamera.getCameraInfo().getTorchState().removeObservers(this);
+        }
         provider.unbindAll();
         try {
             activeCamera = provider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
             boolean hasFlash = activeCamera.getCameraInfo().hasFlashUnit();
-            binding.btnFlash.setEnabled(hasFlash);
-            binding.btnFlash.setAlpha(hasFlash ? 1f : 0.4f);
+            binding.btnFlash.setEnabled(true);
+            binding.btnFlash.setAlpha(hasFlash ? 1f : 0.45f);
             isTorchEnabled = false;
+            observeTorchState(activeCamera);
             updateTorchButton();
 
             boolean hasBothCameras = hasCamera(provider, CameraSelector.DEFAULT_BACK_CAMERA)
@@ -331,6 +336,13 @@ public class ScanActivity extends AppCompatActivity {
         } catch (IllegalArgumentException | IllegalStateException e) {
             showMessage(getString(R.string.error_camera_start));
         }
+    }
+
+    private void observeTorchState(@NonNull Camera camera) {
+        camera.getCameraInfo().getTorchState().observe(this, torchState -> {
+            isTorchEnabled = (torchState != null && torchState == TorchState.ON);
+            updateTorchButton();
+        });
     }
 
     private boolean hasCamera(@NonNull ProcessCameraProvider provider, @NonNull CameraSelector selector) {
@@ -515,18 +527,45 @@ public class ScanActivity extends AppCompatActivity {
     }
 
     private void toggleTorch() {
-        if (activeCamera == null || !activeCamera.getCameraInfo().hasFlashUnit()) {
+        if (activeCamera == null) {
+            showMessage(getString(R.string.error_camera_start));
             return;
         }
-        isTorchEnabled = !isTorchEnabled;
-        activeCamera.getCameraControl().enableTorch(isTorchEnabled);
-        updateTorchButton();
+        if (lensFacing == CameraSelector.LENS_FACING_FRONT) {
+            showMessage(getString(R.string.error_flash_front_camera));
+            return;
+        }
+        if (!activeCamera.getCameraInfo().hasFlashUnit()) {
+            showMessage(getString(R.string.error_flash_unavailable));
+            return;
+        }
+
+        boolean targetState = !isTorchEnabled;
+        ListenableFuture<Void> future = activeCamera.getCameraControl().enableTorch(targetState);
+        future.addListener(() -> {
+            try {
+                future.get();
+                isTorchEnabled = targetState;
+                updateTorchButton();
+            } catch (ExecutionException | InterruptedException e) {
+                Throwable cause = e.getCause() != null ? e.getCause() : e;
+                String detail = cause.getMessage() != null ? cause.getMessage() : cause.getClass().getSimpleName();
+                showMessage(getString(R.string.error_flash_failed, detail));
+                updateTorchButton();
+            }
+        }, ContextCompat.getMainExecutor(this));
     }
 
     private void updateTorchButton() {
         binding.btnFlash.setIconResource(
                 isTorchEnabled ? R.drawable.ic_flash_on : R.drawable.ic_flash_off
         );
+        int bgColor = isTorchEnabled
+                ? ContextCompat.getColor(this, R.color.scanner_accent)
+                : ContextCompat.getColor(this, R.color.scanner_control_bg);
+        int iconColor = isTorchEnabled ? Color.parseColor("#0B1220") : Color.WHITE;
+        binding.btnFlash.setBackgroundTintList(ColorStateList.valueOf(bgColor));
+        binding.btnFlash.setIconTint(ColorStateList.valueOf(iconColor));
         binding.btnFlash.setContentDescription(getString(
                 isTorchEnabled ? R.string.cd_flash_off : R.string.cd_flash_on
         ));
@@ -606,6 +645,14 @@ public class ScanActivity extends AppCompatActivity {
     private void showMessage(@NonNull String message) {
         if (!isFinishing() && !isDestroyed()) {
             Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (activeCamera != null && isTorchEnabled) {
+            activeCamera.getCameraControl().enableTorch(false);
         }
     }
 
